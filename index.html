@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  🍬</title>
+    <style>
+        :root { --primary: #6366f1; }
+        body {
+            margin: 0; padding: 0; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background: #f8fafc; font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+        }
+        #card {
+            background: white; padding: 2rem; border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 320px; text-align: center; border: 1px solid #f1f5f9;
+        }
+        .btn-group {
+            margin-top: 2rem; display: flex; gap: 1rem;
+            justify-content: center; position: relative; height: 50px;
+        }
+        button {
+            padding: 0.8rem 1.5rem; border-radius: 12px; border: none;
+            font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        #y { background: var(--primary); color: white; }
+        #n { background: #f1f5f9; color: #64748b; position: relative; }
+    </style>
+</head>
+<body>
+    <div id="card">
+        <h2 id="h">Góc nhờ vả! 👋</h2>
+        <p id="p">Ví mình đang bị "ốm" nhẹ... 🏥<br>Bạn cứu trợ mình 1 bát phở 🍜 nhé?</p>
+        <div class="btn-group" id="g">
+            <button id="y" onclick="ok()">Oki!</button>
+            <button id="n" onmouseover="run()">Khum</button>
+        </div>
+    </div>
+    <script>
+        function run() {
+            const b = document.getElementById('n');
+            b.style.position = 'fixed';
+            b.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            b.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+        }
+        function ok() {
+            document.getElementById('h').innerText = "Cảm ơn bạn! 🥰";
+            document.getElementById('p').innerHTML = "Check inbox nhận 'tín hiệu' nhé!<br>Mãi là bạn thân!";
+            document.getElementById('g').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
