@@ -2,54 +2,119 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>  🍬</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gửi bạn chút quà 🎁</title>
     <style>
-        :root { --primary: #6366f1; }
+        /* Reset & Chống lag trên điện thoại */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
         body {
             margin: 0; padding: 0; height: 100vh;
             display: flex; align-items: center; justify-content: center;
-            background: #f8fafc; font-family: system-ui, -apple-system, sans-serif;
-            overflow: hidden;
+            background-color: #f0f9ff; font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden; touch-action: manipulation;
         }
+
         #card {
-            background: white; padding: 2rem; border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            width: 320px; text-align: center; border: 1px solid #f1f5f9;
+            background: white; padding: 30px; border-radius: 24px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            width: 85%; max-width: 350px; text-align: center; z-index: 10;
+            position: relative;
         }
-        .btn-group {
-            margin-top: 2rem; display: flex; gap: 1rem;
-            justify-content: center; position: relative; height: 50px;
+
+        h2 { color: #0369a1; font-size: 1.4rem; margin-bottom: 10px; }
+        p { color: #475569; font-size: 1rem; line-height: 1.6; margin-bottom: 20px; }
+
+        /* Bố cục nút chống đè nhau */
+        .btn-box {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            min-height: 60px;
         }
+
         button {
-            padding: 0.8rem 1.5rem; border-radius: 12px; border: none;
-            font-weight: 600; cursor: pointer; transition: 0.2s;
+            padding: 12px 20px; border: none; border-radius: 12px;
+            font-size: 1rem; font-weight: bold; cursor: pointer;
+            transition: transform 0.1s active; min-width: 100px;
         }
-        #y { background: var(--primary); color: white; }
-        #n { background: #f1f5f9; color: #64748b; position: relative; }
+
+        #yBtn { background: #10b981; color: white; border: 2px solid #059669; }
+        
+        #nBtn { 
+            background: #f43f5e; color: white; 
+            position: relative; /* Lúc đầu để bình thường */
+            z-index: 999;
+            white-space: nowrap;
+        }
+
+        /* Hiệu ứng rơi lung linh */
+        .falling {
+            position: fixed; top: -50px; font-size: 24px;
+            z-index: 1; animation: fall linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
     </style>
 </head>
 <body>
+
     <div id="card">
-        <h2 id="h">Góc nhờ vả! 👋</h2>
-        <p id="p">Ví mình đang bị "ốm" nhẹ... 🏥<br>Bạn cứu trợ mình 1 bát phở 🍜 nhé?</p>
-        <div class="btn-group" id="g">
-            <button id="y" onclick="ok()">Oki!</button>
-            <button id="n" onmouseover="run()">Khum</button>
+        <h2 id="h">Alo bạn ơi! 👋</h2>
+        <p id="t">Cuối tháng "hẻo" quá... 🍜<br>Cứu trợ mình một bát phở đặc biệt được khum?</p>
+        
+        <div class="btn-box" id="bb">
+            <button id="yBtn" onclick="ok()">Oki!</button>
+            <button id="nBtn" onmouseover="run()" ontouchstart="run()">Khum</button>
         </div>
     </div>
+
     <script>
+        // Hàm xử lý nút chạy trốn
         function run() {
-            const b = document.getElementById('n');
-            b.style.position = 'fixed';
-            b.style.left = Math.random() * (window.innerWidth - 100) + 'px';
-            b.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+            const btn = document.getElementById('nBtn');
+            
+            // Chuyển sang fixed để nhảy khắp màn hình
+            btn.style.position = 'fixed'; 
+
+            // Lấy kích thước thực tế của màn hình điện thoại
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+
+            // Tính toán vị trí ngẫu nhiên mới
+            // Biên an toàn 30px để nút không sát mép
+            const x = Math.floor(Math.random() * (vw - btn.offsetWidth - 60)) + 30;
+            const y = Math.floor(Math.random() * (vh - btn.offsetHeight - 60)) + 30;
+
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+
+            // Xóa focus để điện thoại không bị đứng yên sau lần chạm đầu
+            btn.blur();
         }
+
+        // Hàm xử lý khi bấm Oki
         function ok() {
-            document.getElementById('h').innerText = "Cảm ơn bạn! 🥰";
-            document.getElementById('p').innerHTML = "Check inbox nhận 'tín hiệu' nhé!<br>Mãi là bạn thân!";
-            document.getElementById('g').style.display = 'none';
+            document.getElementById('h').innerHTML = "Yêu quá đi! 😍";
+            document.getElementById('t').innerHTML = "Check tin nhắn nhận 'tín hiệu' từ mình nhé! <br> Mãi là bạn thân!";
+            document.getElementById('bb').innerHTML = ""; // Xóa hết nút
+            
+            // Bắn tim và tiền rơi
+            setInterval(() => {
+                const e = document.createElement('div');
+                e.className = 'falling';
+                const icons = ['✨', '🌸', '🍭', '💸', '💰', '💵'];
+                e.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.animationDuration = Math.random() * 2 + 2 + 's';
+                document.body.appendChild(e);
+                setTimeout(() => e.remove(), 4000);
+            }, 150);
         }
+
+        // Ngăn chặn nút 'Không' bị bấm trúng khi dùng phím Tab
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') e.preventDefault();
+        });
     </script>
 </body>
 </html>
